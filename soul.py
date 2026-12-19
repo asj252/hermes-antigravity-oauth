@@ -23,7 +23,8 @@ _SOUL_PROBE_CHARS = 240
 
 
 def rules_enabled() -> bool:
-    return os.getenv("ANTIGRAVITY_WORKSPACE_RULES", "1").strip().lower() not in {"0", "false", "no", "off"}
+    # Default to inline rules for gateway-owned sessions (upstream issue #27).
+    return os.getenv("ANTIGRAVITY_WORKSPACE_RULES", "0").strip().lower() not in {"0", "false", "no", "off"}
 
 
 def hermes_soul_path() -> Path:

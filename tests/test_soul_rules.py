@@ -62,10 +62,14 @@ class SoulRulesTests(unittest.TestCase):
         self.assertNotIn(_PROMPT_PREAMBLE[0], ruled)
         self.assertIn("hi", ruled)
 
-    def test_opt_out_env(self):
+    def test_inline_default_and_explicit_workspace_rules(self):
+        with patch.dict(os.environ):
+            os.environ.pop("ANTIGRAVITY_WORKSPACE_RULES", None)
+            self.assertFalse(soul.rules_enabled())
         with patch.dict(os.environ, {"ANTIGRAVITY_WORKSPACE_RULES": "0"}):
             self.assertFalse(soul.rules_enabled())
-        self.assertTrue(soul.rules_enabled())
+        with patch.dict(os.environ, {"ANTIGRAVITY_WORKSPACE_RULES": "1"}):
+            self.assertTrue(soul.rules_enabled())
 
     def test_system_parts_extraction(self):
         parts = soul.system_parts_of([{"role": "system", "content": "S1"}, {"role": "user", "content": "U"}],
